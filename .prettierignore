@@ -1,0 +1,4 @@
+dist
+.wrangler
+package-lock.json
+test-results
