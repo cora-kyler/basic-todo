@@ -99,19 +99,22 @@ svg {
   position: relative;
   height: 61px;
   align-items: flex-start;
-  gap: 13px;
+  white-space: nowrap;
   user-select: none;
   color: #090909;
 }
 .brand svg {
   position: absolute;
-  top: 23px;
+  top: 0.78em;
   width: 100%;
   height: auto;
 }
 .brand img {
-  width: 37px;
-  margin-top: 15px;
+  position: absolute;
+  top: 0.78em;
+  width: 0.94em;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .controls {
   gap: 8px;
@@ -578,15 +581,7 @@ aside button,
   }
   .brand {
     font-size: 29px;
-    gap: 9px;
     height: 51px;
-  }
-  .brand svg {
-    top: 19px;
-  }
-  .brand img {
-    width: 30px;
-    margin-top: 13px;
   }
   .clock {
     display: none;

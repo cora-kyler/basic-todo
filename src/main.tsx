@@ -131,7 +131,7 @@ function App({ book }: { book: Notebook }) {
   const [, refresh] = useReducer((n) => n + 1, 0)
   const [art, setArt] = useState(() => {
     try {
-      return localStorage.getItem('foldlist:art') !== 'off'
+      return localStorage.getItem('basic-todo:art') !== 'off'
     } catch {
       return true
     }
@@ -272,7 +272,7 @@ function App({ book }: { book: Notebook }) {
                   onClick={() => {
                     setArt(!art)
                     try {
-                      localStorage.setItem('foldlist:art', art ? 'off' : 'on')
+                      localStorage.setItem('basic-todo:art', art ? 'off' : 'on')
                     } catch {
                       /* Use in-memory preference */
                     }
@@ -326,19 +326,6 @@ function App({ book }: { book: Notebook }) {
             ) : (
               <>
                 <button onClick={() => book.save()}>Try again</button>
-                <button
-                  onClick={() => {
-                    setArt(!art)
-                    try {
-                      localStorage.setItem('foldlist:art', art ? 'off' : 'on')
-                    } catch {
-                      /* Use in-memory preference */
-                    }
-                  }}
-                >
-                  {art ? <ImageOff /> : <Image />}
-                  {art ? 'Hide artwork' : 'Show artwork'}
-                </button>
                 <button onClick={() => book.download()}>Download draft</button>
               </>
             )}

@@ -1,6 +1,6 @@
-# Foldlist
+# basic-todo
 
-Foldlist edits a single private Markdown file. Fold a section, move it by its handle, and open it again. The tasks, checkmarks, plain text, and blank lines move together.
+basic-todo edits a single private Markdown file. Fold a section, move it by its handle, and open it again. The tasks, checkmarks, plain text, and blank lines move together.
 
 ## Editing
 
@@ -44,7 +44,7 @@ The Playwright suite uses the local settings above and starts an isolated Wrangl
 ## Deploy your own copy
 
 1. Sign in with `npx wrangler login`. Verify the intended account with `npx wrangler whoami`. If needed, set `CLOUDFLARE_ACCOUNT_ID` in your shell.
-2. Create a private bucket with `npx wrangler r2 bucket create foldlist-private`. Leave public access disabled. If you choose another bucket name, change the binding in `wrangler.jsonc`.
+2. Create a private bucket with `npx wrangler r2 bucket create basic-todo-private`. Leave public access disabled. If you choose another bucket name, change the binding in `wrangler.jsonc`.
 3. Run `npm run deploy`. The Worker denies all traffic until configured. Version URLs are disabled.
 4. Set up [Cloudflare Access for this Worker](https://developers.cloudflare.com/workers/configuration/cloudflare-access/). Apply an Allow policy to **All traffic** covering production and previews. Include only the exact email address of the owner. Copy the application AUD tag and team subdomain from the Access tab.
 5. Set each Worker secret using the prompts below. For `ACCESS_TEAM`, enter only the part before `.cloudflareaccess.com`.
@@ -65,4 +65,4 @@ The Worker handles the editor, static files, and API. It [verifies the signed Ac
 
 Autosave serializes writes. The first uses `If-None-Match: *`. Subsequent writes use the last R2 ETag with `If-Match`. An outdated tab receives a conflict and stops writing. Unsaved text stays in that tab’s session storage across reloads. If a save fails, retry it or download the draft **before closing the tab**.
 
-The artwork preference is stored in the browser. The illustrations were generated for Foldlist. IBM Plex Mono and Newsreader are served locally with their font licenses in `public/`.
+The artwork preference is stored in the browser. The illustrations were generated for basic-todo. IBM Plex Mono and Newsreader are served locally with their font licenses in `public/`.

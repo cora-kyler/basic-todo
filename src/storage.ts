@@ -1,7 +1,7 @@
 import { initial } from './document'
 
 const endpoint = '/api/document'
-const key = 'foldlist:draft'
+const key = 'basic-todo:draft'
 export type Status = 'Saved' | 'Saving' | 'Conflict' | 'Offline' | 'Too large'
 type Copy = { markdown: string; etag: string | null }
 

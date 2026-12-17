@@ -36,6 +36,8 @@ test.beforeEach(async ({ page }) => {
 })
 test('the first visit initializes one empty task and then edits it', async ({ page: p }) => {
   await p.goto('/')
+  await expect(p).toHaveTitle('todo.md — basic-todo')
+  await expect(p.getByRole('img', { name: 'basic-todo' })).toBeVisible()
   await expect(p.getByRole('checkbox')).toHaveCount(1)
   await expect.poll(() => read(p.request)).toBe('- [ ] ')
   await expect(p.getByRole('textbox')).toBeFocused()
